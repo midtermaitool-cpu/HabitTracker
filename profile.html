@@ -39,7 +39,14 @@
             <h2 class="profile-name" id="profileName">Гость</h2>
             <div class="profile-stats">
               <span id="totalHabits">0 привычек</span> • 
-              <span id="totalPoints">0 очков</span>
+              <span id="totalPoints">0 очков</span> •
+              <span id="userLevel">Уровень 1</span>
+            </div>
+            <div class="profile-progress">
+              <div class="progress-bar" id="levelProgress">
+                <div class="progress-fill"></div>
+              </div>
+              <span class="progress-text">До следующего уровня: <span id="pointsToNext">100</span> очков</span>
             </div>
           </div>
           <button class="btn" id="editProfileBtn">Редактировать</button>
@@ -72,7 +79,65 @@
               <!-- Emoji options will be added by JS -->
             </div>
           </div>
+          
+          <!-- Settings Section -->
+          <div class="settings-section">
+            <h3>Настройки</h3>
+            
+            <div class="form-group">
+              <label>Тема</label>
+              <div class="theme-selector">
+                <button class="theme-btn" data-theme="light">🌞 Светлая</button>
+                <button class="theme-btn" data-theme="dark">🌙 Тёмная</button>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label>Единицы измерения</label>
+              <select id="waterUnit">
+                <option value="ml">Миллилитры (мл)</option>
+                <option value="l">Литры (л)</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label>Уведомления</label>
+              <div class="notification-settings">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="pushNotifications">
+                  Push-уведомления
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" id="emailNotifications">
+                  Email-напоминания
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Email для уведомлений</label>
+              <input type="email" id="emailInput" placeholder="your@email.com">
+            </div>
+          </div>
+
+          <div class="data-management">
+            <h3>Управление данными</h3>
+            <div class="data-buttons">
+              <button class="btn secondary" id="exportData">📤 Экспорт данных</button>
+              <button class="btn secondary" id="importData">📥 Импорт данных</button>
+              <button class="btn danger" id="resetData">🗑️ Сбросить данные</button>
+            </div>
+          </div>
+          
           <button class="btn primary" id="saveProfileBtn">Сохранить</button>
+        </div>
+      </div>
+
+      <!-- Category Progress -->
+      <div class="category-progress">
+        <h3>Прогресс по категориям</h3>
+        <div class="progress-grid" id="categoryProgress">
+          <!-- Category progress will be inserted here by JS -->
         </div>
       </div>
     </div>

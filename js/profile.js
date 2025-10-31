@@ -3,7 +3,20 @@
   // Constants
   const LS_KEYS = {
     PROFILE: 'habitTracker.profile',
-    CHALLENGES: 'habitTracker.challenges'
+    CHALLENGES: 'habitTracker.challenges',
+    SETTINGS: 'habitTracker.settings'
+  };
+
+  // Level thresholds
+  const LEVEL_THRESHOLDS = [0, 100, 250, 500, 1000, 2000, 4000, 8000, 16000, 32000];
+
+  // Categories configuration
+  const CATEGORIES = {
+    health: { icon: '💪', color: '#22c55e' },
+    mind: { icon: '🧠', color: '#8b5cf6' },
+    productivity: { icon: '⚡', color: '#f59e0b' },
+    social: { icon: '🤝', color: '#3b82f6' },
+    creativity: { icon: '🎨', color: '#ec4899' }
   };
 
   // Default emojis for avatar selection
@@ -46,6 +59,13 @@
       this.streakDays = data.streakDays || 0;
       this.completedChallenges = data.completedChallenges || [];
       this.activeChallenges = data.activeChallenges || [];
+      this.settings = data.settings || {
+        theme: 'light',
+        waterUnit: 'ml',
+        pushNotifications: false,
+        emailNotifications: false,
+        email: ''
+      };
     }
 
     save() {
@@ -60,6 +80,26 @@
         return new Profile();
       }
     }
+
+    getLevel() {
+      let level = 1;
+      let progress = 0;
+      let pointsToNext = 0;
+
+      for (let i = 1; i < LEVEL_THRESHOLDS.length; i++) {
+        if (this.points >= LEVEL_THRESHOLDS[i]) {
+          level = i + 1;
+        } else {
+          const current = LEVEL_THRESHOLDS[i - 1];
+          const next = LEVEL_THRESHOLDS[i];
+          progress = (this.points - current) / (next - current);
+          pointsToNext = next - this.points;
+          break;
+        }
+      }
+
+      return { level, progress, pointsToNext };
+    }
   }
 
   // UI Elements
@@ -73,6 +113,20 @@
     saveBtn: document.getElementById('saveProfileBtn'),
     activeChallenges: document.getElementById('activeChallenges'),
     availableChallenges: document.getElementById('availableChallenges'),
+    userLevel: document.getElementById('userLevel'),
+    levelProgress: document.getElementById('levelProgress'),
+    pointsToNext: document.getElementById('pointsToNext'),
+    categoryProgress: document.getElementById('categoryProgress'),
+    exportBtn: document.getElementById('exportData'),
+    importBtn: document.getElementById('importData'),
+    resetBtn: document.getElementById('resetData'),
+    settings: {
+      waterUnit: document.getElementById('waterUnit'),
+      pushNotifications: document.getElementById('pushNotifications'),
+      emailNotifications: document.getElementById('emailNotifications'),
+      email: document.getElementById('emailInput'),
+      themeButtons: document.querySelectorAll('.theme-btn')
+    },
     stats: {
       totalHabits: document.getElementById('totalHabits'),
       totalPoints: document.getElementById('totalPoints'),
@@ -119,6 +173,64 @@
     elements.stats.currentStreak.textContent = currentProfile.streakDays;
     elements.stats.completedHabits.textContent = Object.values(todayHabits).filter(Boolean).length;
     elements.stats.totalChallenges.textContent = currentProfile.completedChallenges.length;
+
+    // Update level info
+    const levelInfo = currentProfile.getLevel();
+    elements.userLevel.textContent = `Уровень ${levelInfo.level}`;
+    elements.levelProgress.querySelector('.progress-fill').style.width = `${levelInfo.progress * 100}%`;
+    elements.pointsToNext.textContent = levelInfo.pointsToNext;
+
+    // Update category progress
+    updateCategoryProgress();
+  }
+
+  // Update category progress
+  function updateCategoryProgress() {
+    if (!elements.categoryProgress) return;
+
+    const habits = JSON.parse(localStorage.getItem('habitTracker.records') || '{}');
+    const categories = {};
+
+    // Calculate completion for each category
+    Object.values(habits).forEach(dayData => {
+      Object.entries(dayData).forEach(([habitId, completed]) => {
+        const habit = HabitTracker.HABITS_BASE.find(h => h.id === habitId) || 
+                     HabitTracker.loadCustomHabits().find(h => h.id === habitId);
+        
+        if (habit) {
+          const category = habit.category || 'other';
+          if (!categories[category]) {
+            categories[category] = { total: 0, completed: 0 };
+          }
+          categories[category].total++;
+          if (completed) categories[category].completed++;
+        }
+      });
+    });
+
+    // Render category progress
+    elements.categoryProgress.innerHTML = Object.entries(categories).map(([category, data]) => {
+      const percentage = Math.round((data.completed / data.total) * 100);
+      const categoryInfo = CATEGORIES[category] || { icon: '📌', color: '#64748b' };
+      
+      return `
+        <div class="category-card">
+          <div class="category-header">
+            <div class="category-icon" style="background: ${categoryInfo.color}20; color: ${categoryInfo.color}">
+              ${categoryInfo.icon}
+            </div>
+            <h4>${category.charAt(0).toUpperCase() + category.slice(1)}</h4>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: ${percentage}%; background: ${categoryInfo.color}"></div>
+          </div>
+          <div class="category-stats">
+            <span>${data.completed}/${data.total} выполнено</span>
+            <span>${percentage}%</span>
+          </div>
+        </div>
+      `;
+    }).join('');
   }
 
   // Render challenges
@@ -198,16 +310,45 @@
     elements.editBtn.addEventListener('click', () => {
       elements.form.style.display = 'block';
       elements.nameInput.value = currentProfile.name;
+      
+      // Set current settings values
+      elements.settings.waterUnit.value = currentProfile.settings.waterUnit;
+      elements.settings.pushNotifications.checked = currentProfile.settings.pushNotifications;
+      elements.settings.emailNotifications.checked = currentProfile.settings.emailNotifications;
+      elements.settings.email.value = currentProfile.settings.email;
     });
 
     // Save profile button
     elements.saveBtn.addEventListener('click', () => {
       currentProfile.name = elements.nameInput.value.trim() || 'Гость';
+      currentProfile.settings = {
+        waterUnit: elements.settings.waterUnit.value,
+        pushNotifications: elements.settings.pushNotifications.checked,
+        emailNotifications: elements.settings.emailNotifications.checked,
+        email: elements.settings.email.value
+      };
       currentProfile.save();
       elements.form.style.display = 'none';
       updateProfileDisplay();
       showToast('Профиль обновлен!');
     });
+
+    // Theme buttons
+    elements.settings.themeButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const theme = btn.dataset.theme;
+        document.documentElement.classList.toggle('dark-theme', theme === 'dark');
+        elements.settings.themeButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentProfile.settings.theme = theme;
+        currentProfile.save();
+      });
+    });
+
+    // Data management
+    elements.exportBtn?.addEventListener('click', exportData);
+    elements.importBtn?.addEventListener('click', importData);
+    elements.resetBtn?.addEventListener('click', resetData);
 
     // Join challenge buttons
     elements.availableChallenges.addEventListener('click', (e) => {
@@ -218,14 +359,87 @@
     });
   }
 
+  // Export user data
+  function exportData() {
+    const data = {
+      profile: currentProfile,
+      records: JSON.parse(localStorage.getItem('habitTracker.records') || '{}'),
+      customHabits: JSON.parse(localStorage.getItem('habitTracker.customHabits') || '[]'),
+      notes: JSON.parse(localStorage.getItem('habitTracker.notes') || '[]')
+    };
+    
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'habit-tracker-backup.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    
+    showToast('Данные экспортированы');
+  }
+
+  // Import user data
+  function importData() {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = '.json';
+    
+    input.onchange = (e) => {
+      const file = e.target.files[0];
+      const reader = new FileReader();
+      
+      reader.onload = function(e) {
+        try {
+          const data = JSON.parse(e.target.result);
+          
+          if (data.profile) {
+            currentProfile = new Profile(data.profile);
+            currentProfile.save();
+          }
+          if (data.records) localStorage.setItem('habitTracker.records', JSON.stringify(data.records));
+          if (data.customHabits) localStorage.setItem('habitTracker.customHabits', JSON.stringify(data.customHabits));
+          if (data.notes) localStorage.setItem('habitTracker.notes', JSON.stringify(data.notes));
+          
+          updateProfileDisplay();
+          renderChallenges();
+          showToast('Данные импортированы');
+        } catch (err) {
+          showToast('Ошибка при импорте данных', 'error');
+        }
+      };
+      
+      reader.readAsText(file);
+    };
+    
+    input.click();
+  }
+
+  // Reset user data
+  function resetData() {
+    if (confirm('Вы уверены? Все данные будут удалены безвозвратно.')) {
+      localStorage.removeItem(LS_KEYS.PROFILE);
+      localStorage.removeItem('habitTracker.records');
+      localStorage.removeItem('habitTracker.customHabits');
+      localStorage.removeItem('habitTracker.notes');
+      
+      currentProfile = new Profile();
+      updateProfileDisplay();
+      renderChallenges();
+      showToast('Данные сброшены');
+    }
+  }
+
   // Toast notification
-  function showToast(message) {
+  function showToast(message, type = 'success') {
     const toast = document.getElementById('toast');
     if (!toast) return;
     toast.textContent = message;
-    toast.style.display = 'block';
+    toast.className = `toast show ${type}`;
     setTimeout(() => {
-      toast.style.display = 'none';
+      toast.classList.remove('show');
     }, 3000);
   }
 
@@ -235,6 +449,13 @@
     updateProfileDisplay();
     renderChallenges();
     initEventListeners();
+
+    // Initialize theme
+    const theme = currentProfile.settings.theme || 'light';
+    document.documentElement.classList.toggle('dark-theme', theme === 'dark');
+    elements.settings.themeButtons.forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.theme === theme);
+    });
   }
 
   // Start when DOM is ready

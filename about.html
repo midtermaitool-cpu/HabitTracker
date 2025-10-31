@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Habit Tracker — About</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/about.css">
 </head>
 <body>
   <header class="topnav">
@@ -27,11 +28,42 @@
 
   <main class="container">
     <section class="hero">
-      <h1>О сайте</h1>
-      <p class="lead">Простой трекер привычек, статический сайт на HTML/CSS/JS. Хранит данные в localStorage, отображает историю и графики.</p>
+      <h1>Путь к лучшей версии себя</h1>
+      <p class="lead">Мы помогаем формировать полезные привычки и отслеживать прогресс на пути к вашим целям. Используйте силу маленьких ежедневных действий для достижения больших результатов.</p>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-number" id="totalUsers">1000+</div>
+          <div class="stat-label">пользователей</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" id="habitsTracked">50000+</div>
+          <div class="stat-label">отслеженных привычек</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" id="streakRecord">365</div>
+          <div class="stat-label">дней подряд рекорд</div>
+        </div>
+      </div>
     </section>
 
     <section class="about">
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Аналитика</h3>
+          <p>Отслеживайте свой прогресс с помощью наглядных графиков и статистики</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌟</div>
+          <h3>Достижения</h3>
+          <p>Получайте награды и значки за достижение целей</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📝</div>
+          <h3>Дневник</h3>
+          <p>Ведите записи и отслеживайте свои мысли и настроение</p>
+        </div>
+      </div>
       <h2>Как использовать</h2>
       <ol>
         <li>Откройте <strong>Dashboard</strong> (index.html).</li>
@@ -42,39 +74,91 @@
         <li>Темную/светлую тему можно переключить и она хранится в localStorage.</li>
       </ol>
 
-      <h2>Структура проекта</h2>
-      <pre>
-midterm/
-  index.html          # Главная страница
-  history.html        # История привычек
-  analytics.html      # Аналитика и графики
-  leaderboard.html    # Таблица рекордов
-  calendar.html       # Календарь привычек
-  notes.html          # Личные заметки
-  rewards.html        # Награды и достижения
-  profile.html        # Профиль пользователя
-  about.html          # О проекте
-  css/
-    style.css         # Общие стили
-    profile.css       # Стили профиля
-    calendar.css      # Стили календаря
-    notes.css         # Стили заметок
-    rewards.css       # Стили наград
-    stats.css         # Стили статистики
-  js/
-    main.js          # Общие скрипты
-    profile.js       # Логика профиля
-    calendar.js      # Логика календаря
-    notes.js         # Логика заметок
-    rewards.js       # Логика наград
-    stats.js         # Логика статистики
-      </pre>
+      <div class="benefits-section">
+        <h2>Польза привычек</h2>
+        <div class="benefits-grid">
+          <div class="benefit-card">
+            <img src="img/health.svg" alt="Здоровье" class="benefit-icon">
+            <h4>Здоровье</h4>
+            <p>Регулярные упражнения и правильное питание улучшают самочувствие</p>
+          </div>
+          <div class="benefit-card">
+            <img src="img/productivity.svg" alt="Продуктивность" class="benefit-icon">
+            <h4>Продуктивность</h4>
+            <p>Организованность и планирование повышают эффективность</p>
+          </div>
+          <div class="benefit-card">
+            <img src="img/mindfulness.svg" alt="Осознанность" class="benefit-icon">
+            <h4>Осознанность</h4>
+            <p>Медитация и рефлексия помогают сохранять спокойствие</p>
+          </div>
+        </div>
+      </div>
 
-      <h2>Запуск</h2>
-      <p>Просто откройте <code>index.html</code> в браузере. Для GitHub Pages разместите репозиторий и включите Pages из ветки <code>main</code> или <code>gh-pages</code>.</p>
+      <!-- Quick Start Guide -->
+      <div class="quickstart">
+        <h2>Быстрый старт</h2>
+        <div class="step-cards">
+          <div class="step-card">
+            <div class="step-number">1</div>
+            <h4>Выберите привычки</h4>
+            <p>Начните с 2-3 простых привычек</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">2</div>
+            <h4>Отмечайте прогресс</h4>
+            <p>Каждый день отмечайте выполнение</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">3</div>
+            <h4>Анализируйте</h4>
+            <p>Следите за прогрессом в разделе аналитики</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Section -->
+      <div class="contact-section">
+        <h2>Свяжитесь с нами</h2>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <div class="contact-item">
+              <span class="contact-icon">📧</span>
+              <a href="mailto:support@habittracker.com">support@habittracker.com</a>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">💬</span>
+              <a href="https://t.me/habittracker">Telegram</a>
+            </div>
+            <div class="social-links">
+              <a href="#" class="social-link">Twitter</a>
+              <a href="#" class="social-link">Instagram</a>
+              <a href="#" class="social-link">Facebook</a>
+            </div>
+          </div>
+          <form class="contact-form">
+            <h3>Обратная связь</h3>
+            <div class="form-group">
+              <input type="email" placeholder="Ваш email" required>
+            </div>
+            <div class="form-group">
+              <textarea placeholder="Ваше сообщение" required></textarea>
+            </div>
+            <button type="submit" class="btn primary">Отправить</button>
+          </form>
+        </div>
+      </div>
     </section>
   </main>
 
+  <!-- Animated Background -->
+  <div class="animated-bg">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+
   <script src="js/main.js"></script>
+  <script src="js/about.js"></script>
 </body>
 </html>
