@@ -260,6 +260,10 @@
           </div>
           <div class="challenge-reward">
             <div class="reward-badge">+${ch.points} очков</div>
+            <div style="margin-left:auto;display:flex;gap:8px;">
+              <button class="btn-mark-day" data-challenge="${ch.id}">Отметить день</button>
+              <button class="btn-leave" data-challenge="${ch.id}">Покинуть</button>
+            </div>
           </div>
         </div>
       `;
@@ -292,6 +296,11 @@
   function joinChallenge(challengeId) {
     const challenge = CHALLENGES.find(ch => ch.id === challengeId);
     if (!challenge) return;
+    // prevent duplicate
+    if (currentProfile.activeChallenges.find(ac => ac.id === challengeId)) {
+      showToast('Вы уже участвуете в этом челлендже');
+      return;
+    }
 
     currentProfile.activeChallenges.push({
       id: challengeId,
@@ -302,6 +311,45 @@
     currentProfile.save();
     renderChallenges();
     showToast('Вы присоединились к челленджу!');
+  }
+
+  // Advance a challenge by one day (mark progress)
+  function advanceChallengeDay(challengeId) {
+    const ac = currentProfile.activeChallenges.find(c => c.id === challengeId);
+    const ch = CHALLENGES.find(c => c.id === challengeId);
+    if (!ac || !ch) return;
+
+    ac.days = (ac.days || 0) + 1;
+
+    // if completed
+    if (ac.days >= ch.duration) {
+      // award points and move to completed
+      currentProfile.points = (currentProfile.points || 0) + (ch.points || 0);
+      currentProfile.completedChallenges = currentProfile.completedChallenges || [];
+      currentProfile.completedChallenges.push({ id: ch.id, finishedAt: new Date().toISOString() });
+
+      // remove from active
+      currentProfile.activeChallenges = currentProfile.activeChallenges.filter(x => x.id !== challengeId);
+      showToast(`Челлендж "${ch.title}" завершён! +${ch.points} очков`);
+    } else {
+      showToast('День отмечен');
+    }
+
+    currentProfile.save();
+    renderChallenges();
+  }
+
+  // Leave / cancel a challenge
+  function leaveChallenge(challengeId) {
+    const ac = currentProfile.activeChallenges.find(c => c.id === challengeId);
+    if (!ac) return;
+
+    if (!confirm('Покинуть челлендж? Прогресс будет потерян.')) return;
+
+    currentProfile.activeChallenges = currentProfile.activeChallenges.filter(x => x.id !== challengeId);
+    currentProfile.save();
+    renderChallenges();
+    showToast('Вы покинули челлендж');
   }
 
   // Event listeners
@@ -355,6 +403,18 @@
       const btn = e.target.closest('.btn-join');
       if (btn) {
         joinChallenge(btn.dataset.challenge);
+      }
+    });
+
+    // Active challenge controls (mark day / leave)
+    elements.activeChallenges.addEventListener('click', (e) => {
+      const mark = e.target.closest('.btn-mark-day');
+      const leave = e.target.closest('.btn-leave');
+      if (mark) {
+        advanceChallengeDay(mark.dataset.challenge);
+      }
+      if (leave) {
+        leaveChallenge(leave.dataset.challenge);
       }
     });
   }
@@ -457,6 +517,12 @@
       btn.classList.toggle('active', btn.dataset.theme === theme);
     });
   }
+
+  // expose join function and challenges list globally so other pages can reuse
+  window.joinChallenge = joinChallenge;
+  window.CHALLENGES = CHALLENGES;
+  window.advanceChallengeDay = advanceChallengeDay;
+  window.leaveChallenge = leaveChallenge;
 
   // Start when DOM is ready
   document.addEventListener('DOMContentLoaded', init);

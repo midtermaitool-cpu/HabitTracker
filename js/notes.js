@@ -370,3 +370,70 @@ function attachEventListeners() {
     }
   });
 }
+
+// Делаем функции глобальными
+window.deleteNote = function(noteId) {
+  if (!confirm('Вы уверены, что хотите удалить эту заметку?')) {
+    return;
+  }
+
+  const notes = JSON.parse(localStorage.getItem('habitTracker.notes') || '[]');
+  const updatedNotes = notes.filter(note => note.id !== noteId);
+  
+  localStorage.setItem('habitTracker.notes', JSON.stringify(updatedNotes));
+  
+  // Обновляем отображение
+  loadNotes();
+  showToast('Заметка удалена');
+};
+
+// Также делаем глобальной функцию редактирования
+window.editNote = function(noteId) {
+  const notes = JSON.parse(localStorage.getItem('habitTracker.notes') || '[]');
+  const note = notes.find(n => n.id === noteId);
+  if (!note) return;
+
+  // Показываем редактор
+  const editor = document.getElementById('noteEditor');
+  if (editor) {
+    editor.style.display = 'block';
+    editor.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Заполняем поля данными заметки
+  const dateInput = document.getElementById('noteDate');
+  const textArea = document.getElementById('noteText');
+  
+  if (dateInput) dateInput.value = note.date;
+  if (textArea) textArea.value = note.text;
+
+  // Устанавливаем настроение
+  if (note.mood) {
+    const moodBtn = document.querySelector(`.mood-btn[data-mood="${note.mood}"]`);
+    if (moodBtn) {
+      document.querySelectorAll('.mood-btn').forEach(btn => btn.classList.remove('selected'));
+      moodBtn.classList.add('selected');
+      currentMood = note.mood;
+    }
+  }
+
+  // Показываем фотографии если есть
+  const previewDiv = document.getElementById('attachmentPreview');
+  if (previewDiv && note.photos) {
+    previewDiv.innerHTML = note.photos.map(photo => `
+      <img src="${photo}" class="attachment-thumbnail" alt="Фото">
+    `).join('');
+  }
+};
+
+// Отображение уведомления
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  if (!toast) return;
+  
+  toast.textContent = message;
+  toast.className = 'toast show';
+  setTimeout(() => {
+    toast.className = 'toast';
+  }, 3000);
+}

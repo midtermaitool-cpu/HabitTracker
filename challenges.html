@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Челленджи — Habit Tracker</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/profile.css">
+  <link rel="stylesheet" href="css/challenges.css">
+</head>
+<body>
+  <header class="topnav">
+    <div class="brand">Habit Tracker</div>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="history.html">История</a>
+      <a href="analytics.html">Аналитика</a>
+      <a href="leaderboard.html">Рейтинг</a>
+      <a href="calendar.html">Календарь</a>
+      <a href="notes.html">Заметки</a>
+      <a href="challenges.html" class="active">Челленджи</a>
+      <a href="rewards.html">Награды</a>
+      <a href="profile.html">Профиль</a>
+      <a href="about.html">О проекте</a>
+    </nav>
+    <div class="actions">
+      <button id="themeToggle">🌓</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Челленджи</h1>
+      <p class="lead">Принимайте участие в челленджах и получайте награды за достижения целей.</p>
+      
+      <div class="stats-grid">
+        <div class="stats-card">
+          <h3>Активные</h3>
+          <div class="stat-value" id="activeCount">0</div>
+        </div>
+        <div class="stats-card">
+          <h3>Завершено</h3>
+          <div class="stat-value" id="completedCount">0</div>
+        </div>
+        <div class="stats-card">
+          <h3>Очки</h3>
+          <div class="stat-value" id="totalPoints">0</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="active-section">
+      <h2>Активные челленджи</h2>
+      <div id="activeChallenges" class="challenges-grid">
+        <!-- filled by JS -->
+      </div>
+      <div class="tips" id="activeTips" style="display:none">
+        <p>💡 Отмечайте свой прогресс каждый день для лучших результатов</p>
+        <p>🎯 Не пропускайте дни, чтобы сохранить мотивацию</p>
+      </div>
+    </section>
+
+    <section class="available-section">
+      <h2>Доступные челленджи</h2>
+      <div id="availableChallenges" class="challenges-grid">
+        <!-- filled by JS -->
+      </div>
+    </section>
+
+    <section class="completed-section">
+      <h2>Завершённые челленджи</h2>
+      <div id="completedChallenges" class="challenges-grid">
+        <!-- filled by JS -->
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Дождемся загрузки main.js перед загрузкой остальных скриптов
+    window.addEventListener('load', () => {
+      // Загружаем profile.js
+      const profileScript = document.createElement('script');
+      profileScript.src = 'js/profile.js';
+      document.body.appendChild(profileScript);
+
+      // После загрузки profile.js загружаем challenges.js
+      profileScript.onload = () => {
+        const challengesScript = document.createElement('script');
+        challengesScript.src = 'js/challenges.js';
+        document.body.appendChild(challengesScript);
+      };
+    });
+  </script>
+</body>
+</html>
