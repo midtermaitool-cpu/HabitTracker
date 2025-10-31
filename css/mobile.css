@@ -1,0 +1,107 @@
+/* Стили для мобильных устройств и drag & drop */
+
+/* Общие мобильные стили */
+.mobile-device .habit-card {
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+}
+
+/* Стили для перетаскивания */
+.sortable-ghost {
+    opacity: 0.4;
+    background: var(--bg-alt);
+}
+
+.sortable-chosen {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    transform: scale(1.02);
+}
+
+.sortable-drag {
+    opacity: 0.9;
+    background: var(--bg);
+    transform: scale(1.05);
+}
+
+/* Анимации свайпов */
+@keyframes swipeComplete {
+    0% { transform: translateX(0); background: var(--bg); }
+    50% { transform: translateX(20px); background: var(--success-bg); }
+    100% { transform: translateX(0); background: var(--bg); }
+}
+
+@keyframes swipeCancel {
+    0% { transform: translateX(0); background: var(--bg); }
+    50% { transform: translateX(-20px); background: var(--error-bg); }
+    100% { transform: translateX(0); background: var(--bg); }
+}
+
+.swipe-complete {
+    animation: swipeComplete 0.5s ease-in-out;
+}
+
+.swipe-cancel {
+    animation: swipeCancel 0.5s ease-in-out;
+}
+
+/* Индикаторы свайпа */
+.mobile-device .habit-card::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.mobile-device .habit-card::after {
+    content: 'Свайп для отметки';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+/* Подсказки для свайпа */
+.mobile-device .habit-card:not(.checked)::before {
+    right: 16px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%234CAF50"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>') no-repeat center;
+}
+
+.mobile-device .habit-card.checked::before {
+    left: 16px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23F44336"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>') no-repeat center;
+}
+
+.mobile-device .habit-card:not(.checked):active::before,
+.mobile-device .habit-card:not(.checked):active::after {
+    opacity: 0.5;
+}
+
+/* Адаптивная верстка */
+@media (max-width: 768px) {
+    .habit-card {
+        margin: 8px 0;
+    }
+    
+    .controls {
+        flex-direction: column;
+        gap: 16px;
+    }
+    
+    .add-habit {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .add-habit input,
+    .add-habit select,
+    .add-habit button {
+        width: 100%;
+        margin: 4px 0;
+    }
+}

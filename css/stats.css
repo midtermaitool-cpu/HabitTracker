@@ -1,0 +1,125 @@
+/* Stats and Leaderboard styles */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin: 24px 0;
+}
+
+.stats-card {
+  background: var(--glass);
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(15,23,42,0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.1);
+  background-image: var(--glass-gradient);
+}
+
+.stats-card h3 {
+  margin: 0 0 20px;
+  font-size: 18px;
+  color: var(--text);
+}
+
+.habit-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.habit-stat-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.habit-bar {
+  flex: 1;
+  height: 8px;
+  background: rgba(34,197,94,0.1);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.habit-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.habit-stat-value {
+  min-width: 48px;
+  text-align: right;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.streak-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px;
+}
+
+.streak-card {
+  background: var(--card);
+  padding: 16px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.streak-value {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.streak-label {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.best-days {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.best-day {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  background: var(--card);
+  border-radius: 10px;
+}
+
+.best-day-date {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.best-day-score {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.best-day-score::before {
+  content: '⭐';
+}
+
+@media (max-width: 600px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .streak-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

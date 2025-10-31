@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Профиль - Трекер привычек</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/profile.css">
+  <script src="js/profile.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <!-- Navigation -->
+  <div class="topnav">
+    <div class="brand">🌱 Трекер привычек</div>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="history.html">История</a>
+      <a href="analytics.html">Аналитика</a>
+      <a href="profile.html" class="active">Профиль</a>
+    </nav>
+    <div class="actions">
+      <button id="themeToggle">🌙</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Profile Section -->
+    <div class="profile-section">
+      <div class="profile-card">
+        <div class="profile-header">
+          <div class="avatar" id="avatarDisplay">😊</div>
+          <div class="profile-info">
+            <h2 class="profile-name" id="profileName">Гость</h2>
+            <div class="profile-stats">
+              <span id="totalHabits">0 привычек</span> • 
+              <span id="totalPoints">0 очков</span>
+            </div>
+          </div>
+          <button class="btn" id="editProfileBtn">Редактировать</button>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-value" id="currentStreak">0</div>
+            <div class="stat-label">Текущий стрик</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="completedHabits">0</div>
+            <div class="stat-label">Выполнено сегодня</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="totalChallenges">0</div>
+            <div class="stat-label">Челленджей</div>
+          </div>
+        </div>
+
+        <!-- Profile Edit Form (hidden by default) -->
+        <div class="profile-form" id="profileForm" style="display:none">
+          <div class="form-group">
+            <label>Ваше имя</label>
+            <input type="text" id="nameInput" placeholder="Как вас зовут?">
+          </div>
+          <div class="form-group">
+            <label>Выберите эмодзи для аватара</label>
+            <div class="emoji-grid" id="emojiGrid">
+              <!-- Emoji options will be added by JS -->
+            </div>
+          </div>
+          <button class="btn primary" id="saveProfileBtn">Сохранить</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Challenges Section -->
+    <h2>Активные челленджи</h2>
+    <div class="challenges-grid" id="activeChallenges">
+      <!-- Active challenges will be inserted here -->
+    </div>
+
+    <h2>Доступные челленджи</h2>
+    <div class="challenges-grid" id="availableChallenges">
+      <!-- Available challenges will be inserted here -->
+    </div>
+
+    <!-- Tips Section -->
+    <div class="tips-section">
+      <h2>Советы дня</h2>
+      <div class="tip-card">
+        <div class="tip-header">
+          <div class="tip-icon">💡</div>
+          <h3 class="tip-title">Начните с малого</h3>
+        </div>
+        <div class="tip-content">
+          Формируйте привычки постепенно. Начните с 5 минут в день и медленно увеличивайте время.
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-header">
+          <div class="tip-icon">🎯</div>
+          <h3 class="tip-title">Будьте последовательны</h3>
+        </div>
+        <div class="tip-content">
+          Лучше делать понемногу каждый день, чем много, но редко. Регулярность — ключ к успеху.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast"></div>
+</body>
+</html>

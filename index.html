@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Habit Tracker — Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/statistics.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hammer.js/2.0.8/hammer.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+</head>
+<body>
+  <header class="topnav">
+    <div class="brand">Habit Tracker</div>
+    <nav>
+      <a href="index.html" class="active">Dashboard</a>
+      <a href="history.html">History</a>
+      <a href="analytics.html">Analytics</a>
+      <a href="leaderboard.html">Рекорды</a>
+      <a href="calendar.html">Календарь</a>
+      <a href="notes.html">Дневник</a>
+      <a href="rewards.html">Награды</a>
+      <a href="profile.html">Профиль</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="actions">
+      <button id="themeToggle" title="Toggle theme">🌓</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Сегодняшние привычки</h1>
+      <p class="lead">Отмечайте привычки за день и нажмите «Сохранить день».</p>
+    </section>
+
+    <section class="daily-stats">
+      <div class="stats-grid">
+        <div class="stats-card time-distribution">
+          <h3>Распределение по времени</h3>
+          <div class="time-chart">
+            <canvas id="timeDistributionChart"></canvas>
+          </div>
+          <div class="time-legend">
+            <span class="morning">Утро</span>
+            <span class="afternoon">День</span>
+            <span class="evening">Вечер</span>
+          </div>
+        </div>
+        
+        <div class="stats-card day-comparison">
+          <h3>Сравнение с вчера</h3>
+          <div class="comparison-chart">
+            <canvas id="dayComparisonChart"></canvas>
+          </div>
+        </div>
+
+        <div class="stats-card missed-habits">
+          <h3>Часто пропускаемые</h3>
+          <div id="missedHabitsList" class="missed-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <div class="add-habit">
+        <input id="newHabitInput" type="text" placeholder="Новая привычка..." aria-label="Новая привычка">
+        <select id="newHabitCategory" aria-label="Категория">
+          <option value="Учёба / Работа">Учёба / Работа</option>
+          <option value="Здоровье / Спорт">Здоровье / Спорт</option>
+          <option value="Ментальное здоровье / Релакс">Ментальное здоровье / Релакс</option>
+          <option value="Общее развитие">Общее развитие</option>
+          <option value="Пользовательские">Пользовательские</option>
+        </select>
+        <button id="addHabitBtn" class="btn">Добавить привычку</button>
+      </div>
+
+      <button id="saveDayBtn" class="btn primary">Сохранить день</button>
+
+      <div class="progress-block">
+        <div class="circle-progress" title="Прогресс за сегодня">
+          <svg viewBox="0 0 36 36">
+            <path class="bg" d="M18 2.0845
+              a 15.9155 15.9155 0 0 1 0 31.831
+              a 15.9155 15.9155 0 0 1 0 -31.831"/>
+            <path class="meter" stroke-dasharray="0, 100" d="M18 2.0845
+              a 15.9155 15.9155 0 0 1 0 31.831
+              a 15.9155 15.9155 0 0 1 0 -31.831"/>
+          </svg>
+          <div class="circle-label"><span id="todayPercent">0%</span></div>
+        </div>
+        <div class="score">Очки: <span id="totalPoints">0</span></div>
+      </div>
+    </section>
+
+    <section id="habitsGrid" class="grid">
+      <!-- Template for habit card with mini-chart -->
+      <template id="habitCardTemplate">
+        <div class="habit-card">
+          <div class="habit-main">
+            <input type="checkbox" class="habit-check">
+            <div class="habit-info">
+              <h3 class="habit-title"></h3>
+              <span class="habit-category"></span>
+            </div>
+            <div class="habit-actions">
+              <button class="edit-btn" aria-label="Редактировать"><i class="fas fa-edit"></i></button>
+              <button class="delete-btn" aria-label="Удалить"><i class="fas fa-trash"></i></button>
+            </div>
+          </div>
+          <div class="habit-stats">
+            <div class="mini-chart">
+              <canvas class="weekly-progress"></canvas>
+            </div>
+            <div class="streak-info">
+              <span class="current-streak">Серия: 0</span>
+              <span class="completion-rate">Выполнено: 0%</span>
+            </div>
+          </div>
+        </div>
+      </template>
+    </section>
+
+    <section class="legend">
+      <small>Зелёная подсветка — выполнено. Нажмите на переключатель темы для тёмной темы.</small>
+    </section>
+  </main>
+
+  <!-- small toast for motivational notifications -->
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <!-- Modal for editing/adding habit (reusable) -->
+  <div id="habitModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-content">
+      <header class="modal-header">
+        <h3 id="modalTitle">Редактировать привычку</h3>
+        <button id="modalClose" class="modal-close" aria-label="Закрыть">✕</button>
+      </header>
+      <div class="modal-body">
+        <label>Название
+          <input id="modalHabitTitle" type="text" />
+        </label>
+        <label>Категория
+          <select id="modalHabitCategory">
+            <option>Учёба / Работа</option>
+            <option>Здоровье / Спорт</option>
+            <option>Ментальное здоровье / Релакс</option>
+            <option>Общее развитие</option>
+            <option>Пользовательские</option>
+          </select>
+        </label>
+      </div>
+      <footer class="modal-footer">
+        <button id="modalCancel" class="btn">Отмена</button>
+        <button id="modalSave" class="btn primary">Сохранить</button>
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/main.js" type="module"></script>
+  <script src="js/mobile.js"></script>
+  <script src="js/statistics.js" type="module"></script>
+</body>
+</html>

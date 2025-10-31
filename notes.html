@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Habit Tracker — Дневник</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/notes.css">
+</head>
+<body>
+  <header class="topnav">
+    <div class="brand">Habit Tracker</div>
+    <nav>
+      <a href="index.html">Dashboard</a>
+      <a href="history.html">History</a>
+      <a href="analytics.html">Analytics</a>
+      <a href="leaderboard.html">Рекорды</a>
+      <a href="calendar.html">Календарь</a>
+      <a href="notes.html" class="active">Дневник</a>
+      <a href="rewards.html">Награды</a>
+      <a href="profile.html">Профиль</a>
+    </nav>
+    <div class="actions">
+      <button id="themeToggle" title="Toggle theme">🌓</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Дневник</h1>
+      <p class="lead">Записывайте свои мысли и достижения.</p>
+    </section>
+
+    <div class="notes-grid">
+      <div class="note-editor">
+        <h3>Новая запись</h3>
+        <input type="date" id="noteDate" class="note-date">
+        <textarea id="noteText" placeholder="Напишите о своих достижениях, мыслях или планах..."></textarea>
+        <div class="prompts">
+          <p>💡 Подсказки:</p>
+          <button class="btn prompt-btn">Что было самым сложным сегодня?</button>
+          <button class="btn prompt-btn">Чем я горжусь сегодня?</button>
+          <button class="btn prompt-btn">Что я узнал(а) нового?</button>
+        </div>
+        <button id="saveNote" class="btn primary">Сохранить запись</button>
+      </div>
+
+      <div class="notes-list" id="notesList">
+        <!-- Notes will be inserted here by JS -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast"></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/notes.js"></script>
+</body>
+</html>

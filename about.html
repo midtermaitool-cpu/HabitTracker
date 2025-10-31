@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Habit Tracker — About</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topnav">
+    <div class="brand">Habit Tracker</div>
+    <nav>
+      <a href="index.html">Dashboard</a>
+      <a href="history.html">History</a>
+      <a href="analytics.html">Analytics</a>
+      <a href="profile.html">Профиль</a>
+      <a href="about.html" class="active">About</a>
+    </nav>
+    <div class="actions">
+      <button id="themeToggle4" title="Toggle theme">🌓</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>О сайте</h1>
+      <p class="lead">Простой трекер привычек, статический сайт на HTML/CSS/JS. Хранит данные в localStorage, отображает историю и графики.</p>
+    </section>
+
+    <section class="about">
+      <h2>Как использовать</h2>
+      <ol>
+        <li>Откройте <strong>Dashboard</strong> (index.html).</li>
+        <li>Отметьте привычки за сегодняшний день и нажмите «Сохранить день».</li>
+        <li>Перейдите в <strong>History</strong> чтобы увидеть записи за предыдущие дни.</li>
+        <li>На странице <strong>Analytics</strong> смотрите график прогресса за последние 30 дней.</li>
+        <li>В <strong>Профиле</strong> настройте своё имя и аватар, следите за челленджами.</li>
+        <li>Темную/светлую тему можно переключить и она хранится в localStorage.</li>
+      </ol>
+
+      <h2>Структура проекта</h2>
+      <pre>
+midterm/
+  index.html
+  history.html
+  analytics.html
+  profile.html
+  about.html
+  css/style.css
+  css/profile.css
+  js/main.js
+  js/profile.js
+      </pre>
+
+      <h2>Запуск</h2>
+      <p>Просто откройте <code>index.html</code> в браузере. Для GitHub Pages разместите репозиторий и включите Pages из ветки <code>main</code> или <code>gh-pages</code>.</p>
+    </section>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

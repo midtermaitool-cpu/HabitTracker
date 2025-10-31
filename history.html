@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Habit Tracker — History</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/history.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topnav">
+    <div class="brand">Habit Tracker</div>
+    <nav>
+      <a href="index.html">Dashboard</a>
+      <a href="history.html" class="active">History</a>
+      <a href="analytics.html">Analytics</a>
+      <a href="profile.html">Профиль</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="actions">
+      <button id="themeToggle2" title="Toggle theme">🌓</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>История</h1>
+      <p class="lead">Таблица выполненных привычек за предыдущие дни.</p>
+    </section>
+
+    <section class="history-stats">
+      <div class="stat-card">
+        <div class="stat-title">Общий прогресс за неделю</div>
+        <div class="stat-value" id="weeklyProgress">0%</div>
+        <div class="stat-subtitle">Выполнено привычек</div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="weeklyProgressBar" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-title">Самая стабильная привычка</div>
+        <div class="stat-value" id="bestHabit">-</div>
+        <div class="stat-subtitle">Текущая серия: <span id="bestStreak">0</span> дней</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-title">Статистика за месяц</div>
+        <div class="stat-value" id="monthlyStats">-</div>
+        <div class="stat-subtitle">Среднее выполнение в день</div>
+      </div>
+    </section>
+
+    <section class="history-controls">
+      <div class="filter-group">
+        <label>Категория:</label>
+        <select class="filter-select" id="categoryFilter">
+          <option value="">Все категории</option>
+          <!-- Категории добавляются динамически -->
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>Статус:</label>
+        <select class="filter-select" id="statusFilter">
+          <option value="">Все записи</option>
+          <option value="complete">Выполнено</option>
+          <option value="partial">Частично</option>
+          <option value="missed">Пропущено</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <div class="date-range">
+          <label>Период:</label>
+          <input type="date" id="dateFrom" class="filter-select">
+          <span>—</span>
+          <input type="date" id="dateTo" class="filter-select">
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <button class="sort-button" id="sortDate">
+          <span>По дате</span>
+          <span class="sort-icon">↓</span>
+        </button>
+        <button class="sort-button" id="sortCompletion">
+          <span>По выполнению</span>
+          <span class="sort-icon">↓</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="history-table">
+      <table id="historyTable">
+        <thead>
+          <tr>
+            <th>Дата</th>
+            <th>Статус</th>
+            <th>Выполнено</th>
+            <th>Категории</th>
+            <th>Тренд</th>
+            <th>Очки</th>
+            <th>Действия</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Rows injected by JS -->
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- Модальное окно деталей привычки -->
+  <div class="habit-details-modal" id="habitModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalTitle">Детали привычки</h2>
+        <button class="modal-close" id="modalClose">×</button>
+      </div>
+      <div class="habit-details-chart">
+        <canvas id="habitDetailChart"></canvas>
+      </div>
+      <div class="habit-details-stats">
+        <!-- Статистика добавляется динамически -->
+      </div>
+      <div class="habit-details-history">
+        <!-- История добавляется динамически -->
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/history.js"></script>
+</body>
+</html>

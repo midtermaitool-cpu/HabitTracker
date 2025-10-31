@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Habit Tracker — Analytics</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topnav">
+    <div class="brand">Habit Tracker</div>
+    <nav>
+      <a href="index.html">Dashboard</a>
+      <a href="history.html">History</a>
+      <a href="analytics.html" class="active">Analytics</a>
+      <a href="profile.html">Профиль</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="actions">
+      <button id="themeToggle3" title="Toggle theme">🌓</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Статистика</h1>
+      <p class="lead">График прогресса выполнения привычек (очки за день).</p>
+    </section>
+
+    <section class="analytics">
+      <canvas id="pointsChart" height="120"></canvas>
+    </section>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

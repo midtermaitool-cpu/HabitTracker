@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Habit Tracker — Награды</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/rewards.css">
+</head>
+<body>
+  <header class="topnav">
+    <div class="brand">Habit Tracker</div>
+    <nav>
+      <a href="index.html">Dashboard</a>
+      <a href="history.html">History</a>
+      <a href="analytics.html">Analytics</a>
+      <a href="leaderboard.html">Рекорды</a>
+      <a href="calendar.html">Календарь</a>
+      <a href="notes.html">Дневник</a>
+      <a href="rewards.html" class="active">Награды</a>
+      <a href="profile.html">Профиль</a>
+    </nav>
+    <div class="actions">
+      <button id="themeToggle" title="Toggle theme">🌓</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Награды и достижения</h1>
+      <p class="lead">Ваша коллекция трофеев и значков за привычки.</p>
+    </section>
+
+    <div class="rewards-summary">
+      <div class="trophy-case">
+        <div class="trophy-stat">
+          <div class="trophy-icon">🏆</div>
+          <div class="trophy-count" id="totalTrophies">0</div>
+          <div class="trophy-label">Всего наград</div>
+        </div>
+        <div class="trophy-stat">
+          <div class="trophy-icon">⭐</div>
+          <div class="trophy-count" id="totalPoints">0</div>
+          <div class="trophy-label">Очков набрано</div>
+        </div>
+        <div class="trophy-stat">
+          <div class="trophy-icon">🎯</div>
+          <div class="trophy-count" id="streakBadges">0</div>
+          <div class="trophy-label">Серийных значков</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rewards-grid" id="rewardsGrid">
+      <!-- Achievement cards will be inserted here -->
+    </div>
+
+    <div class="rewards-timeline">
+      <h3>История наград</h3>
+      <div class="timeline" id="rewardsTimeline">
+        <!-- Timeline items will be inserted here -->
+      </div>
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/rewards.js"></script>
+</body>
+</html>
