@@ -1,8 +1,20 @@
-/* main.js - core logic for Habit Tracker
-   - Handles data model and localStorage
-   - Renders Dashboard, History and Analytics
-   - Implements theme toggle, Save Day, streaks, points, mini-charts and notifications
-*/
+/* main.js - core logic for Habit Tracker */
+
+// Global namespace for HabitTracker
+window.HabitTracker = {
+    // Constants and configuration will be initialized here
+    version: '1.0.0',
+    debug: true,
+    
+    log(message) {
+        if (this.debug) {
+            console.log(`HabitTracker: ${message}`);
+        }
+    },
+    
+    error(message) {
+        console.error(`HabitTracker Error: ${message}`);
+    }
 
 // Global namespace for shared functionality
 window.HabitTracker = {

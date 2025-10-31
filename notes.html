@@ -11,14 +11,15 @@
   <header class="topnav">
     <div class="brand">Habit Tracker</div>
     <nav>
-      <a href="index.html">Dashboard</a>
-      <a href="history.html">History</a>
-      <a href="analytics.html">Analytics</a>
-      <a href="leaderboard.html">Рекорды</a>
+      <a href="index.html">Главная</a>
+      <a href="history.html">История</a>
+      <a href="analytics.html">Аналитика</a>
+      <a href="leaderboard.html">Рейтинг</a>
       <a href="calendar.html">Календарь</a>
-      <a href="notes.html" class="active">Дневник</a>
+      <a href="notes.html" class="active">Заметки</a>
       <a href="rewards.html">Награды</a>
       <a href="profile.html">Профиль</a>
+      <a href="about.html">О проекте</a>
     </nav>
     <div class="actions">
       <button id="themeToggle" title="Toggle theme">🌓</button>
@@ -28,28 +29,118 @@
   <main class="container">
     <section class="hero">
       <h1>Дневник</h1>
-      <p class="lead">Записывайте свои мысли и достижения.</p>
+      <p class="lead">Записывайте свои мысли, эмоции и выводы по привычкам.</p>
     </section>
 
-    <div class="notes-grid">
-      <div class="note-editor">
-        <h3>Новая запись</h3>
-        <input type="date" id="noteDate" class="note-date">
-        <textarea id="noteText" placeholder="Напишите о своих достижениях, мыслях или планах..."></textarea>
-        <div class="prompts">
-          <p>💡 Подсказки:</p>
-          <button class="btn prompt-btn">Что было самым сложным сегодня?</button>
-          <button class="btn prompt-btn">Чем я горжусь сегодня?</button>
-          <button class="btn prompt-btn">Что я узнал(а) нового?</button>
-        </div>
-        <button id="saveNote" class="btn primary">Сохранить запись</button>
+    <!-- Кнопка добавления новой записи -->
+    <div class="add-note-button">
+      <button id="newNoteBtn" class="btn primary">
+        <span class="btn-icon">✏️</span>
+        Добавить запись
+      </button>
+    </div>
+
+    <!-- Форма записи (скрыта по умолчанию) -->
+    <div class="note-editor" id="noteEditor" style="display: none;">
+      <div class="editor-header">
+        <h2>Новая запись</h2>
+        <button class="btn close-btn" id="closeEditor">✕</button>
       </div>
 
-      <div class="notes-list" id="notesList">
-        <!-- Notes will be inserted here by JS -->
+      <div class="editor-content">
+        <div class="editor-meta">
+          <div class="date-picker">
+            <label>Дата</label>
+            <input type="date" id="noteDate" class="note-date">
+          </div>
+          <div class="mood-picker">
+            <label>Настроение</label>
+            <div class="mood-buttons" id="moodPicker">
+              <button class="mood-btn" data-mood="great">😊</button>
+              <button class="mood-btn" data-mood="good">🙂</button>
+              <button class="mood-btn" data-mood="neutral">😐</button>
+              <button class="mood-btn" data-mood="bad">😕</button>
+              <button class="mood-btn" data-mood="awful">😫</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="habits-summary" id="habitsSummary">
+          <!-- Сводка по привычкам будет добавлена через JS -->
+        </div>
+
+        <div class="note-content">
+          <label>Заметка</label>
+          <textarea id="noteText" placeholder="Напишите о своих достижениях, мыслях или планах..."></textarea>
+        </div>
+
+        <div class="note-attachments">
+          <label>Фото (опционально)</label>
+          <div class="attachment-preview" id="attachmentPreview"></div>
+          <input type="file" id="photoInput" accept="image/*" class="file-input">
+          <label for="photoInput" class="btn secondary upload-btn">
+            <span class="btn-icon">�</span>
+            Прикрепить фото
+          </label>
+        </div>
+
+        <div class="prompts">
+          <h4>�💡 Подсказки для рефлексии:</h4>
+          <div class="prompts-grid">
+            <button class="btn prompt-btn" data-prompt="Мои главные достижения сегодня:">Достижения дня</button>
+            <button class="btn prompt-btn" data-prompt="Что было самым сложным:">Сложности</button>
+            <button class="btn prompt-btn" data-prompt="Я благодарен(на) за:">Благодарность</button>
+            <button class="btn prompt-btn" data-prompt="Что я узнал(а) нового:">Новые знания</button>
+            <button class="btn prompt-btn" data-prompt="Завтра я планирую:">Планы</button>
+            <button class="btn prompt-btn" data-prompt="Мои мысли о привычках:">О привычках</button>
+          </div>
+        </div>
+
+        <div class="editor-actions">
+          <button class="btn secondary" id="cancelNote">Отмена</button>
+          <button class="btn primary" id="saveNote">Сохранить</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Фильтры и сортировка -->
+    <div class="notes-controls">
+      <div class="notes-search">
+        <input type="text" id="searchNotes" placeholder="Поиск по записям...">
+      </div>
+      <div class="notes-sort">
+        <select id="sortNotes">
+          <option value="newest">Сначала новые</option>
+          <option value="oldest">Сначала старые</option>
+          <option value="mood">По настроению</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Список записей -->
+    <div class="notes-list" id="notesList">
+      <!-- Записи будут добавлены через JS -->
+    </div>
+
+    <!-- Автогенерируемые подсказки -->
+    <div class="insights-panel" id="insightsPanel">
+      <h3>Инсайты</h3>
+      <div class="insights-list" id="insightsList">
+        <!-- Подсказки будут добавлены через JS -->
       </div>
     </div>
   </main>
+
+  <!-- Модальное окно для просмотра фото -->
+  <div class="photo-modal" id="photoModal">
+    <div class="modal-content">
+      <button class="close-modal">✕</button>
+      <img id="modalImage" src="" alt="Фото из дневника">
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast"></div>
 
   <!-- Toast notification -->
   <div id="toast" class="toast"></div>
